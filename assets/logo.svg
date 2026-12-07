@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ContextGuard Logo">
+  <rect width="128" height="128" rx="24" fill="#050507"/>
+  <rect x="4" y="4" width="120" height="120" rx="20" fill="none" stroke="#64748B" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M64 18 L102 33 V62 C102 86 85 103 64 111 C43 103 26 86 26 62 V33 Z" fill="#0F141D" stroke="#64748B" stroke-width="3"/>
+  <path d="M64 25 L95 37 V61 C95 81 81 95 64 103 C47 95 33 81 33 61 V37 Z" fill="none" stroke="#F97316" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="47" y1="53" x2="64" y2="43" stroke="#E2E8F0" stroke-width="2.5"/>
+  <line x1="81" y1="53" x2="64" y2="43" stroke="#E2E8F0" stroke-width="2.5"/>
+  <line x1="47" y1="53" x2="64" y2="75" stroke="#64748B" stroke-width="2.5"/>
+  <line x1="81" y1="53" x2="64" y2="75" stroke="#64748B" stroke-width="2.5"/>
+  <circle cx="64" cy="43" r="6" fill="#F97316"/>
+  <circle cx="47" cy="53" r="5" fill="#E2E8F0"/>
+  <circle cx="81" cy="53" r="5" fill="#E2E8F0"/>
+  <circle cx="64" cy="75" r="6" fill="#F97316"/>
+</svg>

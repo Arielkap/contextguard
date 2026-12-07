@@ -1,6 +1,12 @@
+![ContextGuard Banner](assets/hero-banner.png)
+
 # ContextGuard
 
+<img src="assets/logo.svg" width="64" align="right" alt="ContextGuard Logo" />
+
 Zero-dependency Python (`3.10+` stdlib) linter for **Git-backed AI memory and instruction repositories** (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`, Obsidian vaults, and project docs).
+
+![ContextGuard CLI Preview](assets/cli-preview.png)
 
 ## Why?
 
