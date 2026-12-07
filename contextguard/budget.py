@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import ContextGuardConfig, iter_repo_files
+
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$")
+LOCAL_HOME_PATH_RE = re.compile(r"(?:^|[\s`('\"])(/(?:Users|home)/[A-Za-z0-9._-]+/[^\s`'\")]+)")
 
 
 def estimate_tokens(text: str) -> int:
@@ -79,6 +83,29 @@ def analyze_budget(cfg: ContextGuardConfig) -> BudgetReport:
         tokens = estimate_tokens(text)
         age_days = max(0, int((now - stat.st_mtime) / 86400))
         file_warnings: list[str] = []
+
+        seen_headings: dict[str, int] = {}
+        in_code = False
+        has_local_home = False
+        for line_no, raw_line in enumerate(text.splitlines(), 1):
+            if raw_line.strip().startswith("```"):
+                in_code = not in_code
+                continue
+            if not in_code:
+                hm = HEADING_RE.match(raw_line.strip())
+                if hm:
+                    norm_h = re.sub(r"[`*_~]", "", hm.group(2)).strip().lower()
+                    if norm_h in seen_headings:
+                        file_warnings.append(
+                            f"duplicate heading '{hm.group(2).strip()}' (lines {seen_headings[norm_h]} and {line_no})"
+                        )
+                    else:
+                        seen_headings[norm_h] = line_no
+            if not has_local_home and "opsec-ignore" not in raw_line and LOCAL_HOME_PATH_RE.search(raw_line):
+                has_local_home = True
+                file_warnings.append(
+                    f"contains machine-specific home path (line {line_no}); use repo-relative paths for portability"
+                )
 
         if kind == "always_loaded" and tokens > cfg.always_loaded_warn_tokens:
             file_warnings.append(

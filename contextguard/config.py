@@ -43,7 +43,17 @@ class ContextGuardConfig:
     excluded_dirs: set[str] = field(default_factory=lambda: set(DEFAULT_EXCLUDED_DIRS))
     index_file: str | None = None
     required_frontmatter: list[str] = field(default_factory=list)
-    orphan_excludes: set[str] = field(default_factory=lambda: {"README.md", "INDEX.md", "MEMORY.md"})
+    orphan_excludes: set[str] = field(
+        default_factory=lambda: {
+            "README.md",
+            "INDEX.md",
+            "MEMORY.md",
+            "SECURITY.md",
+            "CONTRIBUTING.md",
+            "CHANGELOG.md",
+            "CODE_OF_CONDUCT.md",
+        }
+    )
     archive_markers: list[str] = field(default_factory=lambda: ["/archive/", "/audits/"])
     always_loaded_warn_tokens: int = 2500
     total_always_loaded_warn_tokens: int = 5000

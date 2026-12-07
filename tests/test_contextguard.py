@@ -143,6 +143,23 @@ class ContextGuardTests(unittest.TestCase):
             self.assertIn("`src/a/dup.py`", (root / "CLAUDE.md").read_text(encoding="utf-8"))
             self.assertTrue(rep.has_errors())  # missing/none.py still unresolved
 
+    def test_budget_detects_duplicate_headings_and_home_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            home_path = "/Users/" + "alice/repo/run.sh"
+            (root / "CLAUDE.md").write_text(
+                f"# Rules\nDo X.\n\n## Rules\nDuplicate heading.\nRun `{home_path}`\n",
+                encoding="utf-8",
+            )
+            cfg = load_config(root)
+            from contextguard.budget import analyze_budget
+
+            rep = analyze_budget(cfg)
+            self.assertEqual(len(rep.files), 1)
+            warnings = rep.files[0].warnings
+            self.assertTrue(any("duplicate heading" in w for w in warnings), warnings)
+            self.assertTrue(any("machine-specific home path" in w for w in warnings), warnings)
+
 
 if __name__ == "__main__":
     unittest.main()
