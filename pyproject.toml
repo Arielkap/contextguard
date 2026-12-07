@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contextguard"
+version = "0.1.0"
+description = "Zero-dependency linter for AI context repositories, Markdown memory graphs, instruction budgets, and OPSEC."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "ARMAKO"}]
+dependencies = []
+
+[project.scripts]
+contextguard = "contextguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["contextguard*"]

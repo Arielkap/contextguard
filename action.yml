@@ -1,0 +1,26 @@
+name: "ContextGuard"
+description: "Lint AI context repos (CLAUDE.md, SKILL.md, Obsidian/Markdown graphs, token budgets, dead refs, OPSEC)."
+inputs:
+  path:
+    description: "Repository or vault path to check"
+    required: false
+    default: "."
+  strict:
+    description: "Fail on orphans, unindexed notes, and budget warnings"
+    required: false
+    default: "false"
+  command:
+    description: "Subcommand to run (check, graph, budget, refs, opsec)"
+    required: false
+    default: "check"
+runs:
+  using: "composite"
+  steps:
+    - name: Run ContextGuard
+      shell: bash
+      run: |
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+        PYTHONPATH="${{ github.action_path }}" python3 -m contextguard "${{ inputs.command }}" --path "${{ inputs.path }}" $STRICT_FLAG
