@@ -19,7 +19,13 @@ As teams move AI memory out of locked vendor silos into Markdown + Git repositor
 
 ## Quick Start
 
-Run directly without installing external packages:
+Install via Homebrew Tap (macOS / Linux):
+
+```bash
+brew install Arielkap/tap/contextguard
+```
+
+Or run directly from source without installing external packages:
 
 ```bash
 python3 -m contextguard check --path /path/to/repo
