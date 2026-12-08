@@ -18,13 +18,23 @@ from .refs import verify_refs
 PRE_COMMIT_HOOK = """#!/usr/bin/env sh
 # Installed by ContextGuard
 set -e
-python3 -m contextguard opsec --staged --path "$(git rev-parse --show-toplevel)"
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+ROOT="$(git rev-parse --show-toplevel)"
+if command -v contextguard >/dev/null 2>&1; then
+  exec contextguard opsec --staged --path "$ROOT"
+fi
+exec python3 -m contextguard opsec --staged --path "$ROOT"
 """
 
 PRE_PUSH_HOOK = """#!/usr/bin/env sh
 # Installed by ContextGuard
 set -e
-python3 -m contextguard opsec --push --path "$(git rev-parse --show-toplevel)"
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+ROOT="$(git rev-parse --show-toplevel)"
+if command -v contextguard >/dev/null 2>&1; then
+  exec contextguard opsec --push --path "$ROOT"
+fi
+exec python3 -m contextguard opsec --push --path "$ROOT"
 """
 
 

@@ -160,6 +160,21 @@ class ContextGuardTests(unittest.TestCase):
             self.assertTrue(any("duplicate heading" in w for w in warnings), warnings)
             self.assertTrue(any("machine-specific home path" in w for w in warnings), warnings)
 
+    def test_install_hooks_prefers_contextguard_cli_and_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git" / "hooks").mkdir(parents=True)
+            from contextguard.cli import main
+
+            rc = main(["install-hooks", "--path", str(root)])
+            self.assertEqual(rc, 0)
+            pre_commit = (root / ".git" / "hooks" / "pre-commit").read_text(encoding="utf-8")
+            pre_push = (root / ".git" / "hooks" / "pre-push").read_text(encoding="utf-8")
+            self.assertIn("command -v contextguard", pre_commit)
+            self.assertIn("--staged", pre_commit)
+            self.assertIn("command -v contextguard", pre_push)
+            self.assertIn("--push", pre_push)
+
 
 if __name__ == "__main__":
     unittest.main()
